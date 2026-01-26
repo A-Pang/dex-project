@@ -54,4 +54,8 @@ export const NETWORK_CONFIG = {
 export const DEFAULT_SLIPPAGE = 0.5 // 0.5%
 
 // 费率选项
-export const FEE_TIERS = [500, 3000, 10000] // 0.05%, 0.3%, 1% 
+export const FEE_TIERS = [500, 3000, 10000] // 0.05%, 0.3%, 1%
+
+// Uniswap V3 Constants
+export const MIN_SQRT_PRICE = 4295128739n
+export const MAX_SQRT_PRICE = 1461446703485210103287273052203988822378723970342n 
