@@ -16,6 +16,8 @@ type Token = {
     symbol: string;
     name: string;
     decimals: number;
+    isNative?: boolean;
+    wrappedAddress?: string;
 };
 
 export default function SwapInterface() {
@@ -40,10 +42,15 @@ export default function SwapInterface() {
         console.log('BigInt(Math.floor(Date.now() / 1000) + 2200)', BigInt(Math.floor(Date.now() / 1000) + 12000));
     }, [pools]);
 
+    useEffect(() => {
+        console.log('address', address);
+        console.log('fromToken', fromToken);
+    }, [fromToken]);
+
     // 获取代币余额
     const { data: fromTokenBalance } = useBalance({
         address: address,
-        token: fromToken.address as `0x${string}`,
+        token: fromToken.isNative ? undefined : (fromToken.address as `0x${string}`),
         query: {
             enabled: Boolean(address && isConnected),
         },
